@@ -7,6 +7,10 @@ PageRouter::add('/', function() {
     global $blade, $footerList;
     $doc = \XBlog\Api\Request::api('/api/article/getArticleList?len=5');
     $doc = $doc['data']['list'];
+    PageRouter::setSEO([
+        ['name' => 'keywords', 'content' => "小杰 珩屿 小杰和珩屿 小杰和珩屿的网站 小杰珩屿 小杰和珩屿的博客 awajie awesomeajie 顶呱呱的阿杰"],
+        ['property' => 'og:description', 'content' => "小杰和珩屿的朋友们"],
+    ]);
     return $blade->run('index', [
         'doc' => $doc, 
         'footerList' => $footerList ?? []
@@ -20,6 +24,10 @@ PageRouter::add('/error', function() {
 
 PageRouter::add('/friends', function($data) {
     global $blade;
+    PageRouter::setSEO([
+        ['name' => 'keywords', 'content' => "小杰 珩屿 小杰和珩屿 小杰和珩屿的网站 小杰珩屿 小杰和珩屿的博客 awajie awesomeajie 顶呱呱的阿杰"],
+        ['property' => 'og:description', 'content' => "欢迎来到小杰和珩屿的网站，愿这个网站能帮助到你，Welcome to my website"],
+    ]);
     return $blade->run('friends');
 });
 
@@ -30,6 +38,10 @@ PageRouter::add('/doc/[id]', function($data) {
     if ($doc['data'] === []) {
         return $blade->run('pageguide', ['id' => $data['params']['id']]);
     }
+    PageRouter::setSEO([
+        ['name' => 'keywords', 'content' => $doc['data']['title']],
+        ['property' => 'og:description', 'content' => $doc['data']['description']],
+    ]);
     $doc['data']['content'] = $Parsedown->text($doc['data']['content']);
     $doc['data']['content'] = $purifier->purify($doc['data']['content']);;
     return $blade->run('doc', ['doc' => $doc]);

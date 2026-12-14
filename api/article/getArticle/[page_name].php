@@ -21,7 +21,7 @@ class xApi extends XBlog\Api\XBlogApi {
         $queryValue = $q['params']["page_name"];
 
         try {
-            $d = $DB->query('article', ['id', 'title', 'content'])->where($queryKey, $queryValue)->exe();
+            $d = $DB->query('article', ['id', 'title', 'content', 'description'])->where($queryKey, $queryValue)->exe();
         }
         catch (\Exception $e) {
             static::$State['code'] = 500;

@@ -28,6 +28,22 @@ class PageRouter {
         return (new \XBlog\Page\LoadPage())->pageContent($httpData);
     }
 
+    public static function setSEO($seolist) {
+        
+        foreach ($seolist as $p) {
+            if (!\is_array($p)) {
+                continue;
+            }
+
+            $mate = "<meta ";
+            foreach ($p as $k => $v) {
+                $mate .= "$k='$v' ";
+            }
+            $mate .= ">";
+            echo $mate;
+        }
+    }
+
     public static function route() {
         return static::$pages;
     }

@@ -1,6 +1,6 @@
 @vite('src/style/init.scss','css')
 @vite('src/style/friends.scss','css')
-@title('小杰的友链')
+@title('小杰和珩屿的朋友们')
 @data('linkList')
 @component('components.header')@endcomponent
 <main style="margin-top: 2rem">
