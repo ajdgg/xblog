@@ -1,0 +1,24 @@
+{
+    "name": "awajie/xblog",
+    "autoload": {
+        "psr-4": {
+            "XBlog\\Api\\": "includes/api/",
+            "XBlog\\Core\\": "includes/core/",
+            "XBlog\\DB\\": "includes/db/",
+            "XBlog\\User\\": "includes/user/",
+            "XBlog\\Page\\": "includes/page/",
+            "XBlog\\": "includes/"
+        }
+    },
+    "authors": [
+        {
+            "name": "awajie",
+            "email": "ajie@awajie.com"
+        }
+    ],
+    "require": {
+        "eftec/bladeone": "^5.0",
+        "erusev/parsedown": "^1.8",
+        "ezyang/htmlpurifier": "^4.19"
+    }
+}

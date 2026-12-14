@@ -1,0 +1,12 @@
+.edit {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    .edit-textarea {
+        width: 100%;
+        border: 0;
+        outline: none;
+        color: inherit;
+        background-color: var(--friends-item-bg);
+    }
+}

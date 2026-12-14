@@ -1,0 +1,14 @@
+test.*
+
+.htaccess
+nginx.htaccess
+
+config.php
+
+cache/blade/*
+image/*
+
+.vscode/
+
+vendor/
+node_modules/

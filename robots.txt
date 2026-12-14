@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /api/
+Disallow: /image/
+Disallow: /cache/
+Disallow: /edit/
+Disallow: /dist/
+Disallow: /includes/
+Disallow: /maintenance/
+Disallow: /middleware/
+Disallow: /*?

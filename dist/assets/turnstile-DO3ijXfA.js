@@ -1,0 +1,1 @@
+function e(e){window.turnstile.render(`#widget-container`,{sitekey:`0x4AAAAAAFpIeGNORELpgYcb`,size:`flexible`,callback:t=>{e&&e(t)},"error-callback":function(e){console.log(`Challenge Error:`,e)},"expired-callback":function(){console.log(`Token expired`)},"timeout-callback":function(){console.log(`Challenge timed out`)}})}export{e as turnstile};

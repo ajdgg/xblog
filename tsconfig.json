@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "ignoreDeprecations": "6.0",
+        "module": "esnext",
+        "types": ["turnstile-types"],
+        "baseUrl": ".",
+        "paths": {
+            "@/*": [
+                "src/*"
+            ]
+        }
+    }
+}

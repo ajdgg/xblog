@@ -1,0 +1,126 @@
+$navbar-btn-size: 24px; 
+%navbar-line-style {
+    display: block;
+    width: $navbar-btn-size;
+    height: 4px;
+    background-color: #000;
+    transition: transform .3s;
+}
+
+
+.header {
+    box-shadow: 0px 1px 5px 0px var(--shadow-color);
+    min-height: 3rem;
+    background-color: var(--theme-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+
+    .header-nav {
+        display: flex;
+        width: 100%;
+        padding: .5rem 0;
+        justify-content: space-between;
+
+        .header-icon {
+            img {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+
+        .toggle-navbar {
+            transition: right 0.6s ease;
+            @media (max-width: 640px) {
+                width: 50%;
+                height: 100%;
+                position: fixed;
+                top: 3rem;
+                right: -100%;
+                background-color: var(--theme-color);
+            }
+
+            &.active {
+                right: 0;
+            }
+        }
+
+        .herder-link {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            @media (max-width: 640px) {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .theme-btn {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin: 0 0 0 2rem;
+            display: flex;
+            position: relative;
+
+            svg {
+                display: none;
+                position: absolute;
+                transition: fill .3s;
+                fill: var(--theme-btn-icon-color);
+            }
+
+            html[data-vtheme="light"] & svg[name="light"] {
+                display: block;
+            }
+
+            html[data-vtheme="dark"] & svg[name="dark"] {
+                display: block;
+            }
+
+            html[data-vtheme="system"] & svg[name="system"] {
+                display: block;
+            }
+
+            html & svg:hover{
+                fill: var(--b-color)
+            }
+        }
+
+        .toggle-navbar-button {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            .toggle-navbar-button-icon {
+                @extend %navbar-line-style;
+            }
+            &::after {
+                content: '';
+                @extend %navbar-line-style;
+            }
+            &::before {
+                content: '';
+                @extend %navbar-line-style;
+            }
+
+            @media (max-width: 640px) {
+                &.active .toggle-navbar-button-icon {
+                    transform: scale(0);
+                }
+                &.active::after {
+                    transform: translateY(-($navbar-btn-size / 3)) rotate(135deg);
+                }
+                &.active::before {
+                    transform: translateY($navbar-btn-size / 3) rotate(-135deg);
+                }
+            }
+            @media (min-width: 640px) {
+                display: none;
+            }
+        }
+        @media (max-width: 640px) {
+            margin: 0 1rem;
+        }
+    }
+}
