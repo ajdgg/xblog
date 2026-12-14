@@ -109,7 +109,7 @@ class Sql {
         return match ($dbType) {
             'sqlite' => "$dbType:$dbHost",
             'mysql' => "$dbType:host=$dbHost;dbname=$dbName;charset=utf8",
-            'pgsql' => "pgsql:host=$dbHost;dbname=$dbName;options='--client_encoding=UTF8'",
+            'pgsql' => "pgsql:host=$dbHost;dbname=$dbName;port=$dbPort",
             default => ''
         };
     }

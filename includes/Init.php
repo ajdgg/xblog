@@ -2,9 +2,9 @@
 
 use XBlog\User\Session;
 
-global $dbUser, $dbPass, $dbType, $dbHost, $dbName;
+global $dbUser, $dbPass, $dbType, $dbHost, $dbName, $dbPort;
 try {
-    $DB = new XBlog\DB\Sql($dbUser, $dbPass, $dbType, $dbHost, $dbName);
+    $DB = new XBlog\DB\Sql($dbUser, $dbPass, $dbType, $dbHost, $dbName, $dbPort);
 }
 catch (\Exception $e) {
     echo "DB servor error";

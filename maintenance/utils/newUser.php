@@ -23,8 +23,7 @@ function newAdminUser(\XBlog\DB\Sql &$DB, $username, $password, $email='') {
 
     $options = [
         'memory_cost' => 128 * 1024,
-        'time_cost'   => 4,
-        'threads'     => 2,
+        'time_cost'   => 10,
     ];
 
     $userPasswordHash = password_hash($password, PASSWORD_ARGON2ID, $options);

@@ -37,6 +37,7 @@ if (isset($options['config'])) {
 else {
     $dbType = $options['db'] ?? 'sqlite';
     $dbHost = $options['host'] ?? 'localhost';
+    $dbPort = $options['port'] ?? '5432'; 
     $dbUser = $options['user'] ?? 'root';
     $dbPass = $options['password'] ?? '';
     $dbName = $options['dbname'] ?? 'date';
@@ -46,10 +47,10 @@ if ($dbType !== 'pgsql') {
     die("脚本调用错误，$dbType 不为pgsql\n");
 }
 
-echo "\nconfig info:" . print_r([$dbType, $dbHost, $dbUser, $dbPass, $dbName], true) . "\n";
+echo "\nconfig info:" . print_r([$dbType, $dbHost, $dbUser, $dbPass, $dbName, $dbPort], true) . "\n";
 
 try {
-    $DB = new Sql($dbUser, $dbPass, $dbType, $dbHost, "postgres");
+    $DB = new Sql($dbUser, $dbPass, $dbType, $dbHost, "postgres", $dbPort);
     $targetDatabase = $DB->query('pg_database', ["1"])->where("datname", $dbName)->getInAdvanceSql();
 }
 catch (\Exception $e) {
@@ -71,7 +72,7 @@ if ($targetDatabase === []) {
     }
 }
 
-$DB = new Sql($dbUser, $dbPass, $dbType, $dbHost, $dbName);
+$DB = new Sql($dbUser, $dbPass, $dbType, $dbHost, $dbName, $dbPort);
 
 include_once dirname(__DIR__) . '/utils/tool.php';
 include_once dirname(__DIR__) . '/utils/table.php';
