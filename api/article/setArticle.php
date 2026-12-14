@@ -53,7 +53,7 @@ class setArticle extends XBlog\Api\XBlogApi {
             'content' => $postData['content'],
             'description' => static::rexDescription($postData['content']),
             'author'  => $A_SESSION->user->getUserName(),
-            'lenght' => mb_strlen($postData['content'], 'UTF-8'),
+            'length' => mb_strlen($postData['content'], 'UTF-8'),
             'created_at' => $postData['created_at'] ?? date('Y-m-d H:i:s'),
             'updated_at' => $postData['updated_at'] ?? date('Y-m-d H:i:s'),
         ];
@@ -117,7 +117,7 @@ class setArticle extends XBlog\Api\XBlogApi {
             'content' => $postData['content'],
             'description' => static::rexDescription($postData['content']),
             'updated_at' => date('Y-m-d H:i:s'),
-            'lenght' => mb_strlen($postData['content'], 'UTF-8'),
+            'length' => mb_strlen($postData['content'], 'UTF-8'),
         ];
 
         $DB->update('article', $articleData)->where('title', $postData['title'])->exe();
