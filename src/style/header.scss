@@ -16,6 +16,7 @@ $navbar-btn-size: 24px;
     justify-content: center;
     align-items: center;
     position: sticky;
+    z-index: 9999;
     top: 0;
 
     .header-nav {
@@ -40,6 +41,7 @@ $navbar-btn-size: 24px;
                 top: 3rem;
                 right: -100%;
                 background-color: var(--theme-color);
+                z-index: 970;
             }
 
             &.active {
