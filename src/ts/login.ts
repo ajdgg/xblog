@@ -31,6 +31,9 @@ import { turnstile } from './turnstile'
             method: 'POST',
             body: formdata
         }).then(res => res.json()).then(data => {
+            if (data.code === 200) {
+                history.go(-1);
+            }
         })
     })
 

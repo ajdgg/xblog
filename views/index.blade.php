@@ -37,7 +37,6 @@
                 @endforeach
             </div>
         </div>
-        <footer style="height: 10rem"></footer>
     </div>
 </main>
 

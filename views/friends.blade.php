@@ -23,3 +23,5 @@
         </div>
     </div>
 </main>
+
+@component('components.footer')@endcomponent

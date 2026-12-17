@@ -1,0 +1,19 @@
+.xblog-footer {
+    margin: 2rem;
+    .footer-content {
+        padding: 1rem;
+        box-sizing: border-box;
+        background-color: var(--xblog-card-bg);
+        box-shadow: 0 0 3px 1px var(--shadow-color);
+
+        ul {
+            display: flex;
+            flex-wrap: balance;
+            gap: 1rem;
+            li {
+                align-items: center;
+                display: flex;
+            }
+        }
+    }
+}

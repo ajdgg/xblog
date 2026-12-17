@@ -75,4 +75,5 @@ toggleNavbarButton?.addEventListener('click', () => {
     const sidebarBody = document.querySelector('.toggle-navbar');
     toggleNavbarButton?.classList.toggle("active");
     sidebarBody?.classList.toggle("active");
+    document.body.classList.toggle("active");
 });

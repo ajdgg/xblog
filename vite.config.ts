@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import postcssPresetEnv from 'postcss-preset-env';
 import path from 'node:path';
 import { globSync } from 'node:fs'
 
@@ -31,6 +32,14 @@ export default defineConfig({
                     @use "@/v/variables.scss" as *;
                 `
             }
+        },
+        postcss: {
+            plugins: [
+                postcssPresetEnv({
+                    stage: 1,
+                    autoprefixer: { grid: true }
+                })
+            ]
         }
     },
     base: "/dist/"

@@ -9,9 +9,11 @@
     --b-color: #a2e9ff;
     --text-color: #262626;
     --theme-color: #fafafa;
+    --theme-icon-color: #262626;
+    --herder-shadow-color: #e2e8f0;
     --shadow-color: #e2e8f0;
 
-    --blog-infobox-bg: #f2f2f2;
+    --xblog-card-bg: #f2f2f2;
     --infobox-social-icon-color: #262626;
 
     --theme-btn-icon-color: #404040;
@@ -22,9 +24,11 @@
     --b-color: #a2e9ff;
     --text-color: #fafafa;
     --theme-color: #262626;
+    --theme-icon-color: #fafafa;
+    --herder-shadow-color: #393939;
     --shadow-color: #00000;
 
-    --blog-infobox-bg: #404040;
+    --xblog-card-bg: #404040;
     --infobox-social-icon-color: #fafafa;
 
     --theme-btn-icon-color: #e2e8f0;
@@ -39,6 +43,10 @@
     font-display: swap;
 }
 
+body.active {
+    overflow: hidden;
+}
+
 body {
     display: flex;
     flex-direction: column;
@@ -51,9 +59,18 @@ a {
     color: var(--text-color);
 }
 
+ul {
+    padding: 0;
+    margin: 0;
+}
+
+li,ol {
+    list-style: none;
+}
+
 main {
     height: 100%;
-    margin: 2rem 1rem 0 1rem;
+    margin: 2rem 2rem 0 2rem;
 }
 
 .container {

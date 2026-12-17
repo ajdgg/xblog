@@ -4,16 +4,15 @@ use \XBlog\Page\PageRouter;
 
 
 PageRouter::add('/', function() {
-    global $blade, $footerList;
-    $doc = \XBlog\Api\Request::api('/api/article/getArticleList?len=5');
+    global $blade;
+    $doc = \XBlog\Api\Request::api('/api/article/getArticleList?');
     $doc = $doc['data']['list'];
     PageRouter::setSEO([
         ['name' => 'keywords', 'content' => "小杰 珩屿 小杰和珩屿 小杰和珩屿的网站 小杰珩屿 小杰和珩屿的博客 awajie awesomeajie 顶呱呱的阿杰"],
         ['property' => 'og:description', 'content' => "小杰和珩屿的朋友们"],
     ]);
     return $blade->run('index', [
-        'doc' => $doc, 
-        'footerList' => $footerList ?? []
+        'doc' => $doc
     ]);
 });
 

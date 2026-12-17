@@ -8,3 +8,5 @@
         {!! $doc['data']['content'] !!}
     </div>
 </main>
+
+@component('components.footer')@endcomponent
